@@ -76,7 +76,7 @@
 (define-public prismlauncher
   (package
     (name "prismlauncher")
-    (version "11.1.1")
+    (version "12.0.0")
     (source
      (origin
        (method git-fetch)
@@ -86,7 +86,7 @@
              (recursive? #t)))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dm1fdb2z6jyb04ml2jxdqgaxr14a6a4i41r89fdpg22ngx12kkk"))))
+        (base32 "1awbh6ib0hh2x1xr37bc2vkcd1wm7w7hxxlyz0ga52zxjhgsbrcx"))))
     (build-system cmake-build-system)
     (arguments
      (list

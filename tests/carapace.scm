@@ -26,9 +26,9 @@
 
 (test-begin "carapace")
 
-(test-equal "package version" "1.8.2" (package-version carapace-bin))
+(test-equal "package version" "1.8.5" (package-version carapace-bin))
 (test-equal "pinned release commit"
-  "ff108d6122f0cb441622fc412770e84a65078bdb"
+  "d99c1172ad2df3e7488bfa0e8f8d1499b1e663d1"
   (git-reference-commit (origin-uri (package-source carapace-bin))))
 (test-assert "go build system"
   (eq? go-build-system (package-build-system carapace-bin)))
@@ -51,7 +51,7 @@
   (let ((args (object->string (argument carapace-bin 'phases))))
     (and (string-contains args "set-version")
          (string-contains args "develop")
-          (string-contains args "1.8.2"))))
+          (string-contains args "1.8.5"))))
 (test-assert "force_all completer registry"
   (string-contains (object->string (argument carapace-bin 'build-flags))
                    "force_all"))
@@ -107,7 +107,7 @@
                go-github-com-carapace-sh-carapace-jjlex
                go-github-com-carapace-sh-carapace-pnpm)))
 
-(test-equal "carapace library version" "1.17.2"
+(test-equal "carapace library version" "1.18.2"
   (package-version go-github-com-carapace-sh-carapace))
 (test-equal "selfupdate module matches root lock" "0.1.0"
   (package-version go-github-com-carapace-sh-carapace-selfupdate))

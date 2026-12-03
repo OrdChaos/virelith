@@ -38,10 +38,10 @@
 
 (test-equal "package name" "prismlauncher"
   (package-name prismlauncher))
-(test-equal "version 11.1.1" "11.1.1"
+(test-equal "version 12.0.0" "12.0.0"
   (package-version prismlauncher))
 (test-equal "pinned release tag"
-  "11.1.1"
+  "12.0.0"
   (git-reference-commit (origin-uri (package-source prismlauncher))))
 (test-assert "fetches the libnbtplusplus submodule"
   (git-reference-recursive? (origin-uri (package-source prismlauncher))))

@@ -1,6 +1,6 @@
 ;;; Noctalia Greeter for Virelith.
 ;;;
-;;; Release packaging of noctalia-greeter 1.7.0 (Meson + Ninja), pinned
+;;; Release packaging of noctalia-greeter 1.7.2 (Meson + Ninja), pinned
 ;;; to an immutable upstream tag: version = tag name, commit = the tag's
 ;;; peeled commit, sha256 = nar hash of the git-fetch result.
 ;;;
@@ -53,11 +53,11 @@
                #:use-module ((guix licenses) #:prefix license:))
 
 ;; Bump VERSION/COMMIT/SHA256 together when updating the package.
-(define %noctalia-greeter-version "1.7.0")
+(define %noctalia-greeter-version "1.7.2")
 (define %noctalia-greeter-commit
-  "af0bf4b1e1c40738db917b04c9c0563b4f718953")
+  "2e374531d33641146a421708c82605e63275842f")
 (define %noctalia-greeter-sha256
-  (base32 "1wsrmjh8mmnbsfsspn0hvpd6di9mlm20qiigxcniq5s6za74ic90"))
+  (base32 "04rbq6ld830grz5i3r7sr40fnh36ml6wf9vqpmxic1akwa9zff8y"))
 
 (define-public noctalia-greeter
   (package
@@ -68,23 +68,20 @@
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/noctalia-dev/noctalia-greeter")
-              (commit %noctalia-greeter-commit))) ; tag v1.7.0
+              (commit %noctalia-greeter-commit))) ; tag v1.7.2
        (file-name (git-file-name name version))
        (sha256 %noctalia-greeter-sha256)))
     (build-system meson-build-system)
     (arguments
      (list
       #:build-type "release"
+      ;; 1.7.2 made the CPU-local flags an opt-in Meson option instead of
+      ;; hardcoding them in the release buildtype; pin it off explicitly.
+      #:configure-flags #~(list "-Dnative_optimizations=false")
       #:phases
       #~(modify-phases %standard-phases
           (add-after 'unpack 'prepare-for-build
             (lambda _
-              ;; The release buildtype injects -march=native/-mtune=native;
-              ;; PACKAGING.md tells distro packagers not to ship those
-              ;; (CPU-local codegen).  Drop the two flags, keep the rest
-              ;; of the release profile.
-              (substitute* "meson.build"
-                (("'-march=native', '-mtune=native',\n") ""))
               ;; Adjust import paths for STB headers packaged in Guix
               ;; (installed without the stb/ prefix).
               (substitute* (find-files "." "\\.cpp$|^meson\\.build$")
@@ -95,7 +92,12 @@
               ;; (unquoted expansion: store paths contain no whitespace)
               (substitute* "scripts/noctalia-greeter-print-greetd-config"
                 (("exec /usr/share/noctalia-greeter/print_greetd_config.sh")
-                 "exec ${0%/*}/../share/noctalia-greeter/print_greetd_config.sh")))))))
+                 "exec ${0%/*}/../share/noctalia-greeter/print_greetd_config.sh"))
+              ;; The login-flow test spawns its synthetic session through the
+              ;; FHS /bin/sh, which does not exist in the build environment.
+              (substitute* "tests/greeter_login_flow_test.py"
+                (("\"/bin/sh\"")
+                 (string-append "\"" (which "sh") "\""))))))))
     (native-inputs
      (list pkg-config))
     (inputs

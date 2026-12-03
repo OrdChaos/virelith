@@ -45,14 +45,14 @@
 (define-public go-go-yaml-in-yaml-v3
   (package
     (name "go-go-yaml-in-yaml-v3")
-    (version "3.0.5")
+    (version "3.0.6")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://proxy.golang.org/go.yaml.in/yaml/v3/@v/v"
                            version ".zip"))
        (sha256
-        (base32 "01cjw5im48f172kjggilb563fz7hqpw9m24bqnp86qpn6nm0rmzj"))))
+        (base32 "1b7zdkp5mfyj897a2fplafd0r9s7ss3i5vssn7l5ynyhrrab3ijy"))))
     (build-system go-build-system)
     (native-inputs (list unzip))
     (arguments
@@ -63,7 +63,7 @@
                 ;; Flatten it after unpacking so GOPATH resolves the import path.
                 (add-after 'unpack 'flatten-module-source
                   (lambda _
-                    (let ((module "src/go.yaml.in/yaml/v3/yaml/v3@v3.0.5")
+                    (let ((module "src/go.yaml.in/yaml/v3/yaml/v3@v3.0.6")
                           (destination "src/go.yaml.in/yaml/v3"))
                       (copy-recursively module destination #:keep-mtime? #t)
                       (delete-file-recursively
@@ -175,7 +175,7 @@ builds against the Carapace pflag fork.")
 (define-public go-github-com-micromdm-plist
   (package
     (name "go-github-com-micromdm-plist")
-    (version "0.3.0")
+    (version "0.4.0")
     (source
      (origin
        (method git-fetch)
@@ -184,7 +184,7 @@ builds against the Carapace pflag fork.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1cigdhb0977f3qfqnjp7svg6yskpd77847d84mgfl9gwngw9m4vb"))))
+        (base32 "0zr39ghx3h457z4iclr87aq08qwffi8f8zdy3252g1bgpzv7b5fy"))))
     (build-system go-build-system)
     (arguments
      (list

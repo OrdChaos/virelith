@@ -9,7 +9,7 @@
 ;;; Deviations from the upstream recipe, each checked against the pinned
 ;;; source:
 ;;; - wayland-protocols: the recipe overrides it with a custom 1.48 build,
-;;;   but every protocol XML used by v5.5.0 already ships in
+;;;   but every protocol XML used by v5.6.0 already ships in
 ;;;   Guix's wayland-protocols 1.47, so the system package is used.
 ;;; - native_optimizations (the -march=native/-mtune=native option)
 ;;;   defaults to false and is left off; PACKAGING.md forbids it for
@@ -54,10 +54,10 @@
                #:use-module ((guix licenses) #:prefix license:))
 
 ;; Bump VERSION/COMMIT/SHA256 together when updating the package.
-(define %noctalia-version "5.5.0")
-(define %noctalia-commit "c2573248a89470383e41b8e1ac432424691cbc1f")
+(define %noctalia-version "5.6.0")
+(define %noctalia-commit "a5444b9a2c2bc7c1aed5c59298a268e45de14055")
 (define %noctalia-sha256
-  (base32 "0zr1fhvf6znv741gqcjdcaq59yfdla1fdnbhwvzshds5wfzzjm14"))
+  (base32 "0phqv5i0xxx4w1jz8dm6hzi3p2cdq4h6sl3c80hvncykzmsph6yw"))
 
 (define-public noctalia
   (package
@@ -68,7 +68,7 @@
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/noctalia-dev/noctalia")
-               (commit %noctalia-commit))) ; tag v5.5.0
+               (commit %noctalia-commit))) ; tag v5.6.0
         (file-name (git-file-name name version))
         (sha256 %noctalia-sha256)))
     (build-system meson-build-system)

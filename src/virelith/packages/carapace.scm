@@ -100,7 +100,7 @@ command lines for completion.")
 (define-public go-github-com-carapace-sh-carapace
   (package
     (name "go-github-com-carapace-sh-carapace")
-    (version "1.17.2")
+    (version "1.18.2")
     (source
      (origin
        (method git-fetch)
@@ -109,7 +109,7 @@ command lines for completion.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-         (base32 "0c94xmy7la6n0vyly1ibcln7wvg223zl9jscsgbi8kblqyfbvvvq"))))
+         (base32 "1qzw9aip7fsla0av5ilxw3dyvafd5xqm5ynyrij6s6q59rdaphw1"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -132,7 +132,7 @@ and resolved as-is from the source tree.")
 (define-public go-github-com-carapace-sh-carapace-bridge
   (package
     (name "go-github-com-carapace-sh-carapace-bridge")
-    (version "1.8.0")
+    (version "1.8.1")
     (source
      (origin
        (method git-fetch)
@@ -141,7 +141,7 @@ and resolved as-is from the source tree.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-         (base32 "1q5wsaznpmlzbg14ac13rdxaczjsl5hrlv4kz7ajnyi46glqy42m"))))
+         (base32 "1bfapqw17p7l7nfga001yq83ls0p62mm2rp3w35y8cn3lbvbhwcq"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -160,7 +160,7 @@ carapace-bin compiles the packages it needs.")
 (define-public go-github-com-carapace-sh-carapace-spec
   (package
     (name "go-github-com-carapace-sh-carapace-spec")
-    (version "1.10.0")
+    (version "1.10.2")
     (source
      (origin
        (method git-fetch)
@@ -169,7 +169,7 @@ carapace-bin compiles the packages it needs.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-         (base32 "0fq46d2z3nmhsy4c8lb9jqlk1yqngqv5nv5140c8mx57q9xy1jx0"))))
+         (base32 "02624gsmag77kqab4aygrknymrhpy1ma8pxpkix7zg8g5b2ff3il"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -217,7 +217,7 @@ source tree is installed; carapace-bin compiles the packages it needs.")
 (define-public go-github-com-carapace-sh-carapace-jjlex
   (package
     (name "go-github-com-carapace-sh-carapace-jjlex")
-    (version "0.1.17")
+    (version "0.1.21")
     (source
      (origin
        (method git-fetch)
@@ -226,7 +226,7 @@ source tree is installed; carapace-bin compiles the packages it needs.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1dpi2ckk51a263kynz61y1sc566pd73h86cqq7p57znn4i4przmc"))))
+        (base32 "1mj359yri3xm52sgy8s06zpn5r1whc04b1sf78f5wrz3r374qz9q"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -303,9 +303,9 @@ replacement.")
 ;;; compilation; see the file header and the origin patch.
 
 ;; Bump VERSION/COMMIT/hash together when updating.
-(define %carapace-bin-version "1.8.2")
+(define %carapace-bin-version "1.8.5")
 (define %carapace-bin-commit
-  "ff108d6122f0cb441622fc412770e84a65078bdb") ; tag v1.8.2
+  "d99c1172ad2df3e7488bfa0e8f8d1499b1e663d1") ; tag v1.8.5
 
 (define-public carapace-bin
   (package
@@ -319,7 +319,7 @@ replacement.")
              (commit %carapace-bin-commit)))
        (file-name (git-file-name name version))
        (sha256
-         (base32 "162msf5vwqmfp4ivw9pscj990wn1lpzr2ggk7skc6wmab8cd1m85"))
+         (base32 "0d25zykizdbcjnb57n5b7zpxb6hb8xic6jbpsawhzmksfrq5j32n"))
        ;; Make the code generator work under GO111MODULE=off; see the patch.
        (patches
         (search-patches
