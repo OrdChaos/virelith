@@ -84,6 +84,19 @@
                ;; The official tarball carries an Antigravity-x64/ prefix.
                (mkdir-p "opt/antigravity")
                (invoke "tar" "-xvf" source "-C" "opt/antigravity")))
+           (add-after 'patchelf 'patch-language-server
+             (lambda* (#:key inputs #:allow-other-keys)
+               ;; The bundled TypeScript language server is a separate ELF
+               ;; that still carries the FHS interpreter; the main process
+               ;; spawns it on startup, so an unpatched copy dies with
+               ;; "spawn ... ENOENT".  Give it the same glibc interpreter
+               ;; the wrapper-plan binaries get.
+               (let ((patchelf (string-append
+                                (assoc-ref inputs "patchelf") "/bin/patchelf"))
+                     (libc (assoc-ref inputs "libc")))
+                 (invoke patchelf "--set-interpreter"
+                         (car (find-files libc "ld-linux.*\\.so"))
+                         "opt/antigravity/Antigravity-x64/resources/bin/language_server"))))
            (add-before 'install-wrapper 'install-entrypoint
              (lambda _
                (let* ((bin (string-append #$output "/bin")))
@@ -93,7 +106,35 @@
                                          "/opt/antigravity/Antigravity-x64/"
                                          "antigravity")
                           (string-append bin "/antigravity")))))
-           (add-after 'install-entrypoint 'install-resources
+           (add-after 'install-entrypoint 'install-icon
+             (lambda* (#:key outputs #:allow-other-keys)
+               ;; The launcher icon ships only as icon.png inside app.asar.
+               ;; Read the asar header offsets with od/dd and extract the
+               ;; PNG, then install it as a themed icon so the desktop
+               ;; entry has a picture.
+               (let* ((out (assoc-ref outputs "out"))
+                      (asar (string-append
+                             out "/opt/antigravity/Antigravity-x64/"
+                             "resources/app.asar"))
+                      (icon (string-append
+                             out "/share/icons/hicolor/512x512/apps/"
+                             "antigravity.png")))
+                 (mkdir-p (dirname icon))
+                 (invoke "bash" "-c"
+                         (string-append
+                          "set -e; "
+                          "s3=$(od -A n -t u4 -j 8 -N 4 '" asar "' | tr -d ' '); "
+                          "jsonlen=$(od -A n -t u4 -j 12 -N 4 '" asar "' | tr -d ' '); "
+                          "data_start=$((12 + s3)); "
+                          "entry=$(dd if='" asar "' bs=1 skip=16 count=$jsonlen "
+                          "status=none | grep -ao "
+                          "'\"icon.png\":{\"size\":[0-9]*,\"offset\":\"[0-9]*\"' | head -1); "
+                          "size=$(echo \"$entry\" | sed 's/.*\"size\":\\([0-9]*\\).*/\\1/'); "
+                          "offset=$(echo \"$entry\" | sed 's/.*\"offset\":\"\\([0-9]*\\)\".*/\\1/'); "
+                          "dd if='" asar "' bs=1 skip=$((data_start + offset)) count=$size "
+                          "of='" icon "' status=none; "
+                          "test -s '" icon "'")))))
+           (add-after 'install-icon 'install-resources
              (lambda _
                (let* ((apps (string-append #$output "/share/applications")))
                  (mkdir-p apps)
@@ -102,6 +143,7 @@
                   #:name "Google Antigravity"
                   #:generic-name "AI Coding Agent"
                   #:exec (string-append #$output "/bin/antigravity")
+                  #:icon "antigravity"
                   #:type "Application"
                   #:categories '("Development" "Utility")
                   #:startup-notify #t
