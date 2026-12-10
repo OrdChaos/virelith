@@ -36,11 +36,11 @@
   #:export (%vscode-commit))
 
 ;; Bump VERSION/SHA256 together when updating the package.
-(define %vscode-version "1.149.0")
+(define %vscode-version "1.150.0")
 (define %vscode-sha256
-  (base32 "0ilxw5adz3hd273yhds282nn726y8yzr6r95fpa23qgm0iqx7ppi"))
+  (base32 "018icrsxhp2mlq3j54xrwj05jpwjl0ksvx199jbfl0pjyzzb5jgf"))
 ;; The commit id of the same release; used by vscode-server below.
-(define %vscode-commit "fd90a6deb021003d28f232fd2199a70348aa3d28")
+(define %vscode-commit "c1c08d4bc39acf595a956a93846b9cd257d466af")
 
 (define-public vscode
   (package
@@ -185,7 +185,7 @@ Nonguix Chromium binary build system.")
 ;;
 ;; %VSCODE-COMMIT must stay in sync with the desktop package above.
 (define %vscode-server-sha256
-  (base32 "01n32mbiq7v5ycw5vcbf0h9fag0pxw8nbyv4jxps5pkz8jdsb7qq"))
+  (base32 "10vyr87ayryfsy3yn93mhdv9b0w027zabh25hpywwx89qha37q9d"))
 
 (define-public vscode-server
   (package

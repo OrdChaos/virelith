@@ -26,9 +26,9 @@
 
 (test-begin "carapace")
 
-(test-equal "package version" "1.8.5" (package-version carapace-bin))
+(test-equal "package version" "1.8.6" (package-version carapace-bin))
 (test-equal "pinned release commit"
-  "d99c1172ad2df3e7488bfa0e8f8d1499b1e663d1"
+  "bfd5302756ca0291dcff7a8cf1bcf5430e5f5e67"
   (git-reference-commit (origin-uri (package-source carapace-bin))))
 (test-assert "go build system"
   (eq? go-build-system (package-build-system carapace-bin)))
@@ -51,7 +51,7 @@
   (let ((args (object->string (argument carapace-bin 'phases))))
     (and (string-contains args "set-version")
          (string-contains args "develop")
-          (string-contains args "1.8.5"))))
+          (string-contains args "1.8.6"))))
 (test-assert "force_all completer registry"
   (string-contains (object->string (argument carapace-bin 'build-flags))
                    "force_all"))
@@ -72,7 +72,7 @@
      "go-github-com-carapace-sh-carapace-shlex"
      "go-github-com-carapace-sh-carapace-shlex-v2"
     "go-github-com-carapace-sh-carapace-spec"
-    "go-github-com-kevinburke-ssh-config"
+    "go-github-com-carapace-sh-carapace-ssh"
     "go-github-com-micromdm-plist"
     "go-github-com-pelletier-go-toml"
     "go-github-com-pelletier-go-toml-v2"
@@ -95,7 +95,6 @@
 (test-assert "third-party dependencies come from the dependencies module"
   (every package?
          (list go-github-com-spf13-pflag
-               go-github-com-kevinburke-ssh-config
                go-github-com-spf13-cobra
                go-github-com-micromdm-plist)))
 

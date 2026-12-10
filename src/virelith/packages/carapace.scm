@@ -1,7 +1,7 @@
 ;;; Carapace for Virelith.
 ;;;
 ;;; Carapace-bin and the Carapace modules it is compiled from.  Its third-party
-;;; Go dependencies (including the pflag/ssh_config forks and the custom cobra)
+;;; Go dependencies (including the pflag fork and the custom cobra)
 ;;; live in (virelith packages carapace-dependencies); Guix-provided
 ;;; dependencies are re-exported from there.
 ;;;
@@ -23,9 +23,10 @@
 ;;;    GOPATH layout instead.
 ;;;
 ;;; 2. Modules whose root directory holds no Go package (carapace-bridge,
-;;;    carapace-jq, carapace-jjlex, carapace-pnpm) are only needed as source
-;;;    trees by carapace-bin, hence #:skip-build?; the remaining modules are
-;;;    compiled to catch API drift from the Guix-provided dependencies.
+;;;    carapace-jq, carapace-jjlex, carapace-pnpm, carapace-ssh) are only
+;;;    needed as source trees by carapace-bin, hence #:skip-build?; the
+;;;    remaining modules are compiled to catch API drift from the
+;;;    Guix-provided dependencies.
 ;;;
 ;;; 3. None of the upstream test suites is run: they are extensive and
 ;;;    exercise completers by spawning external commands.  The sandbox build
@@ -49,6 +50,7 @@
             go-github-com-carapace-sh-carapace-jjlex
             go-github-com-carapace-sh-carapace-pnpm
             go-github-com-carapace-sh-carapace-selfupdate
+            go-github-com-carapace-sh-carapace-ssh
             carapace-bin))
 
 ;;; Carapace's own modules.  Their relative order mirrors the dependency
@@ -83,7 +85,7 @@ command lines for completion.")
   (package
     (inherit go-github-com-carapace-sh-carapace-shlex)
     (name "go-github-com-carapace-sh-carapace-shlex-v2")
-    (version "2.1.4")
+    (version "2.1.5")
     (source
      (origin
        (method git-fetch)
@@ -92,7 +94,7 @@ command lines for completion.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0w0raic448q1jfc7qn7q28ys1qpjkn8989vcx81nfb30fp6bnrkz"))))
+        (base32 "0x1cy8h0p7bi8l16wrdjzi5vrg7kbmp4za73nzc67f3sjn6migib"))))
     (arguments
      (list #:import-path "github.com/carapace-sh/carapace-shlex/v2"
            #:tests? #f))))
@@ -217,7 +219,7 @@ source tree is installed; carapace-bin compiles the packages it needs.")
 (define-public go-github-com-carapace-sh-carapace-jjlex
   (package
     (name "go-github-com-carapace-sh-carapace-jjlex")
-    (version "0.1.21")
+    (version "0.1.25")
     (source
      (origin
        (method git-fetch)
@@ -226,7 +228,7 @@ source tree is installed; carapace-bin compiles the packages it needs.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1mj359yri3xm52sgy8s06zpn5r1whc04b1sf78f5wrz3r374qz9q"))))
+        (base32 "0ha8rg371yxgdqr875q2a9pa04y3l7prbr198n1mwx8kbr7r5vyl"))))
     (build-system go-build-system)
     (arguments
      (list
@@ -298,14 +300,41 @@ commands, including release lookup, checksum verification and binary
 replacement.")
     (license license:expat)))
 
+(define-public go-github-com-carapace-sh-carapace-ssh
+  (package
+    (name "go-github-com-carapace-sh-carapace-ssh")
+    (version "0.0.1")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/carapace-sh/carapace-ssh")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "1r7xlmz1b358xy4byvzny3ivpjn537cz9db22pq0ad749wa0hjw3"))))
+    (build-system go-build-system)
+    (arguments
+     (list
+       #:import-path "github.com/carapace-sh/carapace-ssh"
+       #:skip-build? #t
+       #:tests? #f))
+    (home-page "https://github.com/carapace-sh/carapace-ssh")
+    (synopsis "SSH config and known-hosts completion for Carapace")
+    (description
+     "This package provides SSH config, known-hosts and authorized-keys
+parsing for Carapace.  Only the source tree is installed; carapace-bin
+compiles the packages it needs.")
+    (license license:expat)))
+
 ;;; The binary.  Its completion registries are generated and the embed files
 ;;; of its dependencies must be materialized, so the build adds phases before
 ;;; compilation; see the file header and the origin patch.
 
 ;; Bump VERSION/COMMIT/hash together when updating.
-(define %carapace-bin-version "1.8.5")
+(define %carapace-bin-version "1.8.6")
 (define %carapace-bin-commit
-  "d99c1172ad2df3e7488bfa0e8f8d1499b1e663d1") ; tag v1.8.5
+  "bfd5302756ca0291dcff7a8cf1bcf5430e5f5e67") ; tag v1.8.6
 
 (define-public carapace-bin
   (package
@@ -319,7 +348,7 @@ replacement.")
              (commit %carapace-bin-commit)))
        (file-name (git-file-name name version))
        (sha256
-         (base32 "0d25zykizdbcjnb57n5b7zpxb6hb8xic6jbpsawhzmksfrq5j32n"))
+         (base32 "0m4waq6rz6j547lg01024pwj5lc0kzh6z3jq7kd4wa82x39wvcyn"))
        ;; Make the code generator work under GO111MODULE=off; see the patch.
        (patches
         (search-patches
@@ -377,7 +406,7 @@ replacement.")
            go-github-com-carapace-sh-carapace-selfupdate
            go-github-com-spf13-cobra
            go-github-com-spf13-pflag
-           go-github-com-kevinburke-ssh-config
+           go-github-com-carapace-sh-carapace-ssh
            go-github-com-micromdm-plist
            go-gopkg-in-yaml-v3
            go-gopkg-in-ini-v1

@@ -14,14 +14,14 @@
 
 (test-begin "ols")
 
-(test-equal "package version" "dev-2026-11" (package-version ols))
+(test-equal "package version" "dev-2026-12" (package-version ols))
 (test-assert "binary build system"
   (eq? binary-build-system (package-build-system ols)))
 (test-assert "release archive is version-pinned"
   (let ((uri (origin-uri (package-source ols))))
     (and (string? uri)
          (string-contains uri
-                          "DanielGavin/ols/releases/download/dev-2026-11/")
+                          "DanielGavin/ols/releases/download/dev-2026-12/")
          (string-contains uri "unknown-linux-gnu.zip"))))
 (test-assert "patches both shipped executables"
   (let ((plan (object->string

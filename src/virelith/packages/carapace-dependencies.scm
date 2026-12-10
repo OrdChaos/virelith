@@ -1,9 +1,11 @@
 ;;; Go dependency packages for Carapace.
 ;;;
-;;; Carapace's go.mod replaces spf13/pflag with carapace-sh/carapace-pflag and
-;;; kevinburke/ssh_config with carapace-sh/ssh_config.  Both forks keep the
-;;; upstream module path, so in GOPATH mode (see (virelith packages carapace))
-;;; they are installed below the original import path.
+;;; Carapace's go.mod replaces spf13/pflag with carapace-sh/carapace-pflag.
+;;; The fork keeps the upstream module path, so in GOPATH mode (see
+;;; (virelith packages carapace)) it is installed below the original import
+;;; path.  (Carapace-bin 1.8.6 replaced the former kevinburke/ssh_config fork
+;;; with the standalone carapace-sh/carapace-ssh module, packaged in
+;;; (virelith packages carapace).)
 ;;;
 ;;; Cobra is packaged here instead of reusing Guix's go-github-com-spf13-cobra
 ;;; because that package propagates the stock pflag, which would collide with
@@ -32,7 +34,6 @@
                go-gopkg-in-ini-v1
                go-gopkg-in-yaml-v3)
   #:export (go-github-com-spf13-pflag
-             go-github-com-kevinburke-ssh-config
              go-github-com-spf13-cobra
              go-github-com-micromdm-plist
              go-go-yaml-in-yaml-v3))
@@ -106,37 +107,6 @@ path and adds helpers such as @code{StringS} and @code{BoolS}, which create a
 flag from its name and shorthand in one call.  Carapace uses it in place of
 the stock pflag.")
     (license license:bsd-3)))
-
-;; carapace-sh also forks kevinburke/ssh_config; the replace directive pins a
-;; pseudo-version, so the commit is stored explicitly.
-(define %carapace-ssh-config-commit
-  "4f04016b8b4bcc44b97f1dda9324620d35a89e10")
-
-(define-public go-github-com-kevinburke-ssh-config
-  (package
-    (name "go-github-com-kevinburke-ssh-config")
-    (version "1.4.1-0.20260319075335")
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://github.com/carapace-sh/ssh_config")
-             (commit %carapace-ssh-config-commit)))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0342zwl1cvizwi69hijrj5jgpkwppzhxg6gkxq1inh55154xlzbd"))))
-    (build-system go-build-system)
-    (arguments
-     (list
-      #:import-path "github.com/kevinburke/ssh_config"
-      #:tests? #f))
-    (home-page "https://github.com/carapace-sh/ssh_config")
-    (synopsis "Drop-in ssh_config parser fork for Carapace")
-    (description
-     "This package is carapace-sh's fork of kevinburke/ssh_config.  It keeps
-the upstream module path and adds host enumeration used by the Carapace ssh
-completer.")
-    (license license:expat)))
 
 ;; A minimal cobra: same 1.10.2 source as Guix's package, but wired to the
 ;; pflag fork above instead of propagating the stock pflag (which would

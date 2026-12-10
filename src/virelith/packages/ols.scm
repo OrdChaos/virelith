@@ -1,6 +1,6 @@
 ;;; ols — Odin Language Server.
 ;;;
-;;; Upstream publishes immutable, versioned Linux builds (dev-2026-11) for
+;;; Upstream publishes immutable, versioned Linux builds (dev-2026-12) for
 ;;; x86_64 and aarch64 that bundle the server, odinfmt and the builtin
 ;;; symbol data.  The binaries are built against glibc and need patching;
 ;;; use Nonguix's binary build system for the interpreter/RUNPATH.
@@ -24,7 +24,7 @@
   #:use-module (virelith packages odin)
   #:export (ols))
 
-(define %ols-version "dev-2026-11")
+(define %ols-version "dev-2026-12")
 
 (define (ols-arch system)
   (match system
@@ -48,9 +48,9 @@
         (base32
          (match (or (%current-system) (%current-target-system))
            ("x86_64-linux"
-            "1lnp6s9qwymf3lw4wd31c4xbhkv5848yh726j22s1sxs0087f0vm")
+            "1khsaz1mx1apg75jlrldsx14pdw27xs743bjpwl220ncb9kcd2xp")
            ("aarch64-linux"
-            "0qdvj9vp5wwzb0y21hx47s4gxvf88n4ks85l6irh80pm5kpqirld"))))))
+            "0i330qns3m2k71a3nbqz46k3xvqxwk6k6yrhq6zj84xljdvpvi7c"))))))
     (build-system binary-build-system)
     (arguments
      (list

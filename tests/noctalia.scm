@@ -14,10 +14,10 @@
 
 (test-begin "noctalia")
 
-(test-assert "package tracks v5.6.0"
+(test-assert "package tracks v5.7.0"
   (let ((source (package-source noctalia)))
-     (and (string=? "5.6.0" (package-version noctalia))
-          (string=? "a5444b9a2c2bc7c1aed5c59298a268e45de14055"
+     (and (string=? "5.7.0" (package-version noctalia))
+          (string=? "e0a4374110154eda3c0d012f70a4e375f0f33a27"
                    (git-reference-commit (origin-uri source)))
          (null? (origin-patches source)))))
 
