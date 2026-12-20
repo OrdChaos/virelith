@@ -54,10 +54,10 @@
                #:use-module ((guix licenses) #:prefix license:))
 
 ;; Bump VERSION/COMMIT/SHA256 together when updating the package.
-(define %noctalia-version "5.7.0")
-(define %noctalia-commit "e0a4374110154eda3c0d012f70a4e375f0f33a27")
+(define %noctalia-version "5.8.0")
+(define %noctalia-commit "102ad37c506cfa11607b041bb1f32e9c1cac1b36")
 (define %noctalia-sha256
-  (base32 "06y3jcq27b918sdfrs4c2i7nwh5gfcyxjfr3f6n55cxgw7ja523i"))
+  (base32 "09xkksygyp3av2isq04yfl6vdl94zdflhzxxxf09rpw5xjmimsyl"))
 
 (define-public noctalia
   (package
@@ -68,7 +68,7 @@
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/noctalia-dev/noctalia")
-               (commit %noctalia-commit))) ; tag v5.7.0
+               (commit %noctalia-commit))) ; tag v5.8.0
         (file-name (git-file-name name version))
         (sha256 %noctalia-sha256)))
     (build-system meson-build-system)

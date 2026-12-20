@@ -1,6 +1,6 @@
 ;;; Noctalia Greeter for Virelith.
 ;;;
-;;; Release packaging of noctalia-greeter 1.7.2 (Meson + Ninja), pinned
+;;; Release packaging of noctalia-greeter 1.7.3 (Meson + Ninja), pinned
 ;;; to an immutable upstream tag: version = tag name, commit = the tag's
 ;;; peeled commit, sha256 = nar hash of the git-fetch result.
 ;;;
@@ -53,11 +53,11 @@
                #:use-module ((guix licenses) #:prefix license:))
 
 ;; Bump VERSION/COMMIT/SHA256 together when updating the package.
-(define %noctalia-greeter-version "1.7.2")
+(define %noctalia-greeter-version "1.7.3")
 (define %noctalia-greeter-commit
-  "2e374531d33641146a421708c82605e63275842f")
+  "559bb9691e0ead9fecc19a7e6bc3dcb176ee10bf")
 (define %noctalia-greeter-sha256
-  (base32 "04rbq6ld830grz5i3r7sr40fnh36ml6wf9vqpmxic1akwa9zff8y"))
+  (base32 "12jmqlhvhxslfcd5dz9gfnk7phqwy03mbxw2h2c08cx78q6w7b23"))
 
 (define-public noctalia-greeter
   (package
@@ -68,7 +68,7 @@
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/noctalia-dev/noctalia-greeter")
-              (commit %noctalia-greeter-commit))) ; tag v1.7.2
+              (commit %noctalia-greeter-commit))) ; tag v1.7.3
        (file-name (git-file-name name version))
        (sha256 %noctalia-greeter-sha256)))
     (build-system meson-build-system)

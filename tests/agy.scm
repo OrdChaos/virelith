@@ -14,14 +14,14 @@
 
 (test-begin "agy")
 
-(test-equal "package version" "1.5.27" (package-version agy))
+(test-equal "package version" "1.6.1" (package-version agy))
 (test-assert "binary build system"
   (eq? binary-build-system (package-build-system agy)))
 (test-assert "release archive is version-pinned"
   (let ((uri (origin-uri (package-source agy))))
     (and (string? uri)
          (string-contains uri
-                          "antigravity-public/antigravity-cli/1.5.27-")
+                          "antigravity-public/antigravity-cli/1.6.1-")
          (string-contains uri "cli_linux_")
          (string-suffix? ".tar.gz" uri))))
 (test-assert "patches the shipped binary"

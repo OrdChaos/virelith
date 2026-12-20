@@ -32,8 +32,8 @@
   #:use-module (ice-9 match))
 
 ;; Bump VERSION/SHA256 together when updating the package.
-(define %antigravity-version "2.34.0")
-(define %antigravity-execution-id "5887025308631040")
+(define %antigravity-version "2.42.0")
+(define %antigravity-execution-id "6194469217894400")
 
 (define (antigravity-arch-dir system)
   (match system
@@ -60,9 +60,9 @@
         (base32
          (match (or (%current-system) (%current-target-system))
            ("x86_64-linux"
-            "1nrnk23cxndh34d1jfx5lrv14sy6xsf9x8w54581mxlydkw6i327")
+            "1cl7i6zpr0nj0vn0alypimpqimk2bgr187nqvn20aqpmp9jn6rrx")
            ("aarch64-linux"
-            "0rhq7h3d5flxssbhlr2gxv1azrzkkw8i29cjwxqhapkr1kjirwwi"))))))
+            "0xciv14xan28zs1fy3fpwc9ms5yr196rdw40y1fmpidfpnxhh4hc"))))))
     (build-system chromium-binary-build-system)
     (arguments
      (list
@@ -71,11 +71,11 @@
        #:validate-runpath? #f
        ;; ~200MB artifact; do not advertise substitutes we cannot provide.
        #:substitutable? #f
-       ;; Patch the ELF at Antigravity-x64/antigravity: RPATH gets the build
+       ;; Patch the ELF at Antigravity-x64/antigravity-app: RPATH gets the build
        ;; inputs' /lib plus $out/opt/antigravity/Antigravity-x64 for the
        ;; bundled libraries (libffmpeg.so, libvk_swiftshader.so, ...).
        #:wrapper-plan
-       #~'(("opt/antigravity/Antigravity-x64/antigravity"
+       #~'(("opt/antigravity/Antigravity-x64/antigravity-app"
             (("out" "/opt/antigravity/Antigravity-x64"))))
        #:phases
        #~(modify-phases %standard-phases
@@ -104,7 +104,7 @@
                  (mkdir-p bin)
                  (symlink (string-append #$output
                                          "/opt/antigravity/Antigravity-x64/"
-                                         "antigravity")
+                                         "antigravity-app")
                           (string-append bin "/antigravity")))))
            (add-after 'install-entrypoint 'install-icon
              (lambda* (#:key outputs #:allow-other-keys)

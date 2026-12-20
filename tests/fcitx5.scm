@@ -25,10 +25,10 @@
 (test-equal "Virelith Rime data remains wired" "rime-data-virelith"
   (package-name (package-input fcitx5-rime-virelith "rime-data")))
 
-(test-equal "Rime Ice snapshot" "2026.11.11"
+(test-equal "Rime Ice snapshot" "2026.12.14"
   (package-version rime-ice))
 
-(test-equal "Wanxiang snapshot" "20261114234332"
+(test-equal "Wanxiang snapshot" "20261213225531"
   (package-version rime-data-wanxiang))
 
 (test-end "fcitx5")

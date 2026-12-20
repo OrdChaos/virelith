@@ -234,10 +234,10 @@ without changing downstream package interfaces.")
    #:name "librime-virelith"))
 
 ;; Bump VERSION/COMMIT/SHA256 together when updating the package.
-(define %rime-ice-version "2026.11.11")
-(define %rime-ice-commit "927e1cf1d3eeb9bf4be85e3f684dba4dd485b6f6")
+(define %rime-ice-version "2026.12.14")
+(define %rime-ice-commit "a324536f15d62f0f46315c4ee93f58d01d294342")
 (define %rime-ice-sha256
-  (base32 "1nsllscgijf9vcyl5if2a6h6xci9mggvbyapnav5zy2ydyxpp9lm"))
+  (base32 "0sm4bri6sx1hqcqn0a32sjp6g0ckmfahrlirjnq2scin51iy7j9q"))
 
 (define-public rime-ice
   (package
@@ -295,9 +295,9 @@ under @file{share/rime-data} for use as immutable Rime shared data.")
 ;; https://github.com/OrdChaos/RIME-LMDG.snapshot/releases/tag/<version>
 ;; The release asset is immutable per tag, so the fixed-output sha256 is
 ;; stable.  Bump VERSION/SHA256 together with the snapshot tag when refreshing.
-(define %rime-data-wanxiang-version "20261114234332")
+(define %rime-data-wanxiang-version "20261213225531")
 (define %rime-data-wanxiang-sha256
-  (base32 "0nhw1wgagngvw925bkv46h0nbmnrkjvhv6wwnwkzyr0p4db47xnl"))
+  (base32 "03mgafxkxz80qwa34as1ydwfmf4d1cg263yqw0qxs3x0i1lhdbwg"))
 
 (define-public rime-data-wanxiang
   (package

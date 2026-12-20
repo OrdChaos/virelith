@@ -26,8 +26,8 @@
   #:use-module (nonguix licenses)        ;nonfree
   #:export (agy))
 
-(define %agy-version "1.5.27")
-(define %agy-execution-id "6126849739325440")
+(define %agy-version "1.6.1")
+(define %agy-execution-id "5833254750781440")
 
 (define (agy-platform-parts system)
   ;; Map a Guix system to the GCS directory and tarball-name components.
@@ -55,9 +55,9 @@
         (base32
          (match (or (%current-system) (%current-target-system))
            ("x86_64-linux"
-            "1li26klr7mnnirlzgcfmfp308yn6nbxvq4lynbjy9z38rsqvjrbj")
+            "0fwn5zfy8k7yfanl23spbnllfckdnl0a3zq95r95v3flvimpwgbp")
            ("aarch64-linux"
-            "0kg59ba0nhkz1amjsm57yw1m9p3v3dpdrl0fahhm4iqkv32bfj5x"))))))
+            "1almx0da0i5xvqy7zfifgv853ai8gqw98yjf3h8mq0snwynpal6a"))))))
     (build-system binary-build-system)
     (arguments
      (list
